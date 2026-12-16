@@ -1,0 +1,6 @@
+{
+  "name": "Meydan Chat",
+  "description": "Türkçe arayüzlü, koyu temalı, genel erişimli gerçek zamanlı mesajlaşma ve dosya paylaşım odası.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
