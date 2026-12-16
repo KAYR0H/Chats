@@ -1,0 +1,6 @@
+{
+  "name": "KareBaskı — 4×6 Fotoğraf Düzenleme ve Baskı Stüdyosu",
+  "description": "4×6 dizin kartı ve farklı kağıt boyutları için fotoğraf düzenleme, boşluk ayarlama ve 300 DPI baskı çıktısı hazırlama stüdyosu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

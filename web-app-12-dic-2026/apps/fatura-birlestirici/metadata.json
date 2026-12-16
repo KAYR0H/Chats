@@ -1,0 +1,6 @@
+{
+  "name": "Fatura Birleştirici",
+  "description": "Çok sayfalı PDF ve görsel faturaları orijinal düzenini ve vektör kalitesini koruyarak tek A4 sayfasına sığdıran akıllı fatura birleştirme ve düzenleme aracı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

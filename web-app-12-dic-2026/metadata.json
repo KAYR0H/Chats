@@ -1,0 +1,8 @@
+{
+  "name": "Baskı ve PDF Araçları Paketi",
+  "description": "KareBaskı, KatlaPDF, Fatura Birleştirici ve Akıllı Tek Taraflı Baskı Hazırlayıcı uygulamalarını tek çatı altında sunan stüdyo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

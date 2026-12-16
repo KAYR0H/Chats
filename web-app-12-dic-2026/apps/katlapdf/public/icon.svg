@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131B2E"/>
+      <stop offset="100%" stop-color="#0B0F17"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="128" y1="128" x2="384" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#AECBFA"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="100" y="138" width="156" height="236" rx="18" fill="#1C263B" stroke="url(#accent)" stroke-width="18"/>
+  <rect x="256" y="138" width="156" height="236" rx="18" fill="#141C2D" stroke="url(#accent)" stroke-width="18"/>
+  <line x1="256" y1="138" x2="256" y2="374" stroke="#F1F5FB" stroke-width="12" stroke-linecap="round"/>
+  <line x1="138" y1="200" x2="218" y2="200" stroke="#8AB4F8" stroke-width="14" stroke-linecap="round"/>
+  <line x1="138" y1="246" x2="206" y2="246" stroke="#9AA6BD" stroke-width="12" stroke-linecap="round"/>
+  <line x1="138" y1="288" x2="214" y2="288" stroke="#9AA6BD" stroke-width="12" stroke-linecap="round"/>
+  <line x1="294" y1="200" x2="374" y2="200" stroke="#8AB4F8" stroke-width="14" stroke-linecap="round"/>
+  <line x1="294" y1="246" x2="362" y2="246" stroke="#9AA6BD" stroke-width="12" stroke-linecap="round"/>
+  <line x1="294" y1="288" x2="370" y2="288" stroke="#9AA6BD" stroke-width="12" stroke-linecap="round"/>
+</svg>

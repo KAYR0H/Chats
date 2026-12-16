@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131B2E" />
+      <stop offset="100%" stop-color="#060911" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#060911" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect width="512" height="512" rx="112" fill="url(#glow)" />
+  <rect x="18" y="18" width="476" height="476" rx="96" stroke="rgba(255,255,255,0.12)" stroke-width="4" />
+
+  <!-- Four glass studio tool tiles -->
+  <rect x="96" y="96" width="146" height="146" rx="34" fill="#172542" stroke="#60A5FA" stroke-width="10" />
+  <rect x="270" y="96" width="146" height="146" rx="34" fill="#1C2144" stroke="#818CF8" stroke-width="10" />
+  <rect x="96" y="270" width="146" height="146" rx="34" fill="#0F2A27" stroke="#34D399" stroke-width="10" />
+  <rect x="270" y="270" width="146" height="146" rx="34" fill="#2A2112" stroke="#FBBF24" stroke-width="10" />
+
+  <!-- Top-left: Document / Fatura -->
+  <path d="M144 138h36l18 18v44a8 8 0 0 1-8 8h-46a8 8 0 0 1-8-8v-54a8 8 0 0 1 8-8Z" stroke="#93C5FD" stroke-width="10" stroke-linejoin="round" />
+  <path d="M178 138v20h20" stroke="#93C5FD" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Top-right: Book / Katla PDF -->
+  <path d="M312 142h24a12 12 0 0 1 12 12v48a10 10 0 0 0-10-10h-26v-50Z" stroke="#A5B4FC" stroke-width="10" stroke-linejoin="round" />
+  <path d="M374 142h-24a12 12 0 0 0-12 12v48a10 10 0 0 1 10-10h26v-50Z" stroke="#A5B4FC" stroke-width="10" stroke-linejoin="round" />
+
+  <!-- Bottom-left: Printer / Baskı Matik -->
+  <path d="M146 318v-14h46v14" stroke="#6EE7B7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="128" y="318" width="82" height="40" rx="10" stroke="#6EE7B7" stroke-width="10" />
+  <rect x="146" y="344" width="46" height="28" rx="4" fill="#0F2A27" stroke="#6EE7B7" stroke-width="10" />
+
+  <!-- Bottom-right: Photo / Kare Baskı -->
+  <rect x="306" y="308" width="74" height="70" rx="12" stroke="#FCD34D" stroke-width="10" />
+  <circle cx="328" cy="330" r="7" fill="#FCD34D" />
+  <path d="M310 368l22-22 14 14 12-10 18 18" stroke="#FCD34D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

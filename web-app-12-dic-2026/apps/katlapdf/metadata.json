@@ -1,0 +1,8 @@
+{
+  "name": "KatlaPDF — Kitapçık Düzenleyici",
+  "description": "PDF dosyalarını tarayıcıda tamamen istemci taraflı olarak A4 yatay 2-up zımbalı kitapçık (saddle-stitch) düzenine dönüştüren modern araç.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Akıllı Tek Taraflı Baskı Hazırlayıcı - Çift Taraflı Baskı Aracı</title>
+    <meta name="description" content="Tek taraflı yazıcılarda (Canon G3030 vb.) kusursuz çift taraflı baskı için PDF ve fotoğrafları ters sıralı tek ve çift sayfalara bölen akıllı araç." />
+    <meta property="og:title" content="Akıllı Tek Taraflı Baskı Hazırlayıcı" />
+    <meta property="og:description" content="Tek taraflı yazıcılarda (Canon G3030 vb.) kusursuz çift taraflı baskı için PDF ve fotoğrafları ters sıralı tek ve çift sayfalara bölen akıllı araç." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0b0f17" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Baskı Matik" />
+    <link rel="apple-touch-icon" href="./app-logo.png" />
+    <link rel="icon" type="image/png" href="./app-logo.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+    <script>
+      (function () {
+        var shown = false;
+        window.__BASKIMATIK_MOUNTED__ = false;
+
+        function escapeHtml(str) {
+          return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function showErrorOverlay(title, message, locationInfo, stackText) {
+          if (shown) return;
+          shown = true;
+
+          var render = function () {
+            var existing = document.getElementById('baskimatik-error-overlay');
+            if (existing) existing.remove();
+
+            var box = document.createElement('div');
+            box.id = 'baskimatik-error-overlay';
+            box.setAttribute(
+              'style',
+              'position:fixed;inset:0;z-index:999999;background:rgba(11,15,23,0.97);color:#f1f5f9;font-family:system-ui,-apple-system,sans-serif;padding:20px;overflow:auto;display:flex;align-items:center;justify-content:center;'
+            );
+
+            box.innerHTML =
+              '<div style="max-width:640px;width:100%;background:#131a26;border:1px solid rgba(248,113,113,0.45);border-radius:14px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">' +
+              '<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">' +
+              '<span style="display:inline-flex;width:28px;height:28px;border-radius:8px;background:rgba(239,68,68,0.18);color:#f87171;align-items:center;justify-content:center;font-weight:700;">!</span>' +
+              '<h2 style="margin:0;font-size:16px;font-weight:700;color:#fca5a5;">' + escapeHtml(title) + '</h2>' +
+              '</div>' +
+              '<p style="margin:0 0 12px 0;font-size:13px;line-height:1.5;color:#e2e8f0;word-break:break-word;">' +
+              escapeHtml(message) +
+              '</p>' +
+              (locationInfo
+                ? '<div style="margin-bottom:12px;padding:8px 10px;background:#0b0f17;border:1px solid #1e293b;border-radius:8px;font-family:monospace;font-size:12px;color:#93c5fd;word-break:break-all;">' +
+                  escapeHtml(locationInfo) +
+                  '</div>'
+                : '') +
+              (stackText
+                ? '<pre style="margin:0 0 14px 0;padding:10px;background:#0b0f17;border:1px solid #1e293b;border-radius:8px;font-family:monospace;font-size:11px;line-height:1.4;color:#94a3b8;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;">' +
+                  escapeHtml(stackText) +
+                  '</pre>'
+                : '') +
+              '<div style="font-size:11px;color:#64748b;margin-bottom:14px;">Protokol: ' +
+              escapeHtml(window.location.protocol) +
+              ' | URL: ' +
+              escapeHtml(window.location.href) +
+              '</div>' +
+              '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+              '<button id="bm-err-reload" style="padding:9px 14px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-size:13px;font-weight:600;cursor:pointer;">Sayfayı Yenile</button>' +
+              '<button id="bm-err-close" style="padding:9px 14px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-size:13px;font-weight:500;cursor:pointer;">Kapat</button>' +
+              '</div>' +
+              '</div>';
+
+            document.body.appendChild(box);
+            var reloadBtn = document.getElementById('bm-err-reload');
+            var closeBtn = document.getElementById('bm-err-close');
+            if (reloadBtn) reloadBtn.onclick = function () { window.location.reload(); };
+            if (closeBtn) closeBtn.onclick = function () { box.remove(); shown = false; };
+          };
+
+          if (document.body) {
+            render();
+          } else {
+            window.addEventListener('DOMContentLoaded', render, { once: true });
+          }
+        }
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            var target = event && event.target;
+            if (target && target !== window && target.tagName) {
+              var tag = String(target.tagName).toUpperCase();
+              var src = target.src || target.href || '';
+              // Ignore external Google Fonts failures in offline mode
+              if (
+                src.indexOf('fonts.googleapis.com') !== -1 ||
+                src.indexOf('fonts.gstatic.com') !== -1
+              ) {
+                return;
+              }
+              if (tag === 'SCRIPT' || (tag === 'LINK' && target.rel === 'stylesheet')) {
+                showErrorOverlay(
+                  'Uygulama Dosyası Yüklenemedi (' + tag + ')',
+                  'Yerel uygulama paketi veya stil dosyası WebView tarafından yüklenemedi.',
+                  'Kaynak: ' + (src || 'bilinmiyor'),
+                  'file:// ortamında CORS, type="module" veya dosya yolu hatası oluşmuş olabilir.'
+                );
+              }
+              return;
+            }
+
+            var msg = (event && event.message) || 'Bilinmeyen JavaScript hatası';
+            var file = (event && event.filename) || '';
+            var line = event && typeof event.lineno === 'number' ? event.lineno : '?';
+            var col = event && typeof event.colno === 'number' ? event.colno : '?';
+            var loc = file ? file + ' (Satır: ' + line + ', Sütun: ' + col + ')' : 'Satır: ' + line + ', Sütun: ' + col;
+            var stack = event && event.error && event.error.stack ? event.error.stack : '';
+
+            showErrorOverlay('Başlatma / Çalışma Hatası', msg, loc, stack);
+          },
+          true
+        );
+
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event && event.reason;
+          var msg =
+            (reason && (reason.message || String(reason))) ||
+            'Yakalanmayan Promise hatası';
+          var stack = reason && reason.stack ? reason.stack : '';
+          showErrorOverlay('Asenkron İşlem Hatası', msg, 'Unhandled Promise Rejection', stack);
+        });
+
+        window.addEventListener('DOMContentLoaded', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (!window.__BASKIMATIK_MOUNTED__ && root && root.children.length === 0) {
+              showErrorOverlay(
+                'Uygulama Başlatılamadı',
+                'Sayfa yüklendi ancak React arayüzü (#root) ekrana çizilemedi. Ana betik dosyası engellenmiş veya yüklenmemiş olabilir.',
+                'Durum: #root boş | Protokol: ' + window.location.protocol,
+                'Kontrol edilecekler: script etiketlerinin module/crossorigin içermemesi ve ./assets/ yollarının erişilebilir olması.'
+              );
+            }
+          }, 3000);
+        });
+      })();
+    </script>
+  </head>
+  <body style="background-color: #0b0f17; color: #f1f5f9;">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('caches' in window) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) {
+            if (k.indexOf('baskimatik-') === 0) {
+              caches.delete(k).catch(function () {});
+            }
+          });
+        }).catch(function () {});
+      }
+    </script>
+  </body>
+</html>
+

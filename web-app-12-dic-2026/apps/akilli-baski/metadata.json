@@ -1,0 +1,6 @@
+{
+  "name": "Akıllı Tek Taraflı Baskı Hazırlayıcı",
+  "description": "Tek taraflı yazıcılarda (Canon G3030 vb.) kusursuz çift taraflı baskı için PDF ve fotoğrafları ters sıralı tek ve çift sayfalara bölen akıllı araç.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
